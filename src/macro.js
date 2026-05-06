@@ -77,7 +77,7 @@ export default async function handleMacro(request, env, ctx) {
       }
     });
     const userInfo = await userInfoResponse.json();
-    const username = userInfo.ok ? (userInfo.user.profile.display_name || userInfo.user.name) : defaultName;
+    const username = userInfo.ok ? (userInfo.user.profile.display_name || userInfo.user.profile.real_name || userInfo.user.name) : defaultName;
     const profileImage = userInfo.ok ? (userInfo.user.profile.image_72 || userInfo.user.profile.image_48 || userInfo.user.profile.image_192) : "";
 
     const payload = {
